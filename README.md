@@ -1,22 +1,23 @@
 # OnlyFlow
 
-Guide and API connector for the OnlyFlow platform, a WhatsApp and Instagram automation tool for businesses.
+Guide for the OnlyFlow platform, a WhatsApp and Instagram automation tool for businesses.
 
 ## What it does
 
-The skill explains how to use the OnlyFlow web app step by step: connecting WhatsApp (official and Evolution) and Instagram, building ManyFlow automation workflows, creating message templates, planning dispatches, and working with the CRM.
+This directory plugin is a **skill only**. It explains how to use the OnlyFlow web app step by step: connecting WhatsApp (official Cloud and Evolution) and Instagram, building ManyFlow automation workflows, creating message templates, planning dispatches, and working with the CRM.
 
-With the OnlyFlow MCP connector enabled, Claude can also list your instances, workflows, templates, dispatches and labels, and create inactive workflows or templates in your account.
+It does **not** ship an MCP connector or call the OnlyFlow API. Claude teaches the UI and can generate artifacts (templates, workflow blueprints, reports) for you to apply in the browser at `https://app.onlyflow.com.br`.
 
 ## How to use
 
-1. Enable the OnlyFlow connector and sign in with your OnlyFlow account (OAuth).
-2. Ask Claude things like "list my WhatsApp instances" or "explain how to create a WhatsApp official template".
-3. Sensitive actions, such as activating workflows, starting dispatches or sending messages, always ask for your confirmation first.
+1. Install this plugin from the Claude directory, or in Claude Code:
+   `/plugin install onlyflow@guipratiko/anthropic`
+2. Ask Claude things like "how do I create a WhatsApp official template in OnlyFlow?" or "explain the ManyFlow Condition node".
+3. Apply the steps or artifacts yourself in the OnlyFlow web app while logged in.
 
 ## Data
 
-The connector sends requests to the OnlyFlow API at back.onlyflow.com.br. Returned data can include names and identifiers of instances, workflows, templates, dispatches, CRM labels, and CRM contact and conversation data, including names and phone numbers, only when needed for your request. Access tokens are never returned. The skill itself does not collect or store personal data.
+The skill itself does not collect, store, or send personal data to OnlyFlow or any other service. It only uses the files bundled in this plugin.
 
 Privacy policy: https://onlyflow.com.br/politica-privacidade
 Terms: https://onlyflow.com.br/termos

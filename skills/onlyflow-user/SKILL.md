@@ -6,7 +6,7 @@ description: >
   create artifacts (Meta templates, ManyFlow, reports, official dispatches), and
   when logged in assemble ManyFlow UI (never type passwords). Triggers: OnlyFlow,
   ManyFlow, conectar WhatsApp, Instagram, QR, Embedded Signup, Condição, template,
-  disparo, CRM, FormFlow. Com Claude: MCP executa conexões/API; skill ensina UI.
+  disparo, CRM, FormFlow. Directory plugin is skill-only (no MCP).
 ---
 
 # OnlyFlow User Skill (Web)
@@ -17,7 +17,7 @@ Use this skill when the user asks how to use OnlyFlow, configure WhatsApp/CRM/di
 
 - **In scope:** OnlyFlow **web app** at `https://app.onlyflow.com.br`. Explain, UI steps, generate artifacts; if the user is already logged in and asks you to build in the browser, you may operate the ManyFlow UI.
 - **Out of scope:** Partner API, iOS/Android apps, inventing routes/buttons, typing passwords or tokens, starting live campaigns without explicit user approval.
-- **Claude MCP:** If the OnlyFlow MCP connector is available, use it to **execute** API actions (list instances, create inactive workflows, templates). This skill **teaches** UI rules. See `references/09-mcp-connector.*`.
+- **Directory plugin:** skill-only. Teach UI rules and generate artifacts; do **not** call OnlyFlow APIs or send messages from this plugin. See `references/09-mcp-connector.*`.
 
 Always ask for the user's **plan** (free | start | advance | pro | enterprise) before promising limits or locked modules.
 
@@ -46,17 +46,17 @@ OnlyFlow, ManyFlow, conectar WhatsApp/Instagram, QR Evolution, Embedded Signup, 
 2. **Configurar** — **Menu → Rota → Aba/Botão → Ação**  
 3. **Criar artefacto** (recipes) para o user aplicar  
 4. **Executar na UI** (só se o user estiver logado e pedir): montar no ManyFlow; **não pedir nem digitar senhas**; preferir salvar **inativo**; mostrar o fluxo antes de ativar para produção  
-5. **Conectar canal** (com MCP): Evolution QR, Instagram OAuth link, oficial via Embedded Signup no browser — ver `02-connections-whatsapp` e `02b-connections-instagram`  
+5. **Conectar canal** (só UI): Evolution QR, Instagram OAuth e oficial via Embedded Signup no browser — ver `02-connections-whatsapp` e `02b-connections-instagram`  
 
 ### Conectar canais (resumo)
-| Canal | UI | MCP |
-|-------|----|-----|
-| WhatsApp `[no]` Evolution | `/gerenciador-conexoes` + QR | `create_evolution_instance` → QR → `get_instance` |
-| WhatsApp `[of]` Cloud | Embedded Signup no browser | Popup Meta na UI; depois `create_official_instance` se tiver IDs |
-| Instagram | `/gerenciador-conexoes?tab=instagram` | `create_instagram_instance` → `get_instagram_oauth_url` → abrir authUrl |
+| Canal | UI |
+|-------|----|
+| WhatsApp `[no]` Evolution | `/gerenciador-conexoes` + QR no telemóvel |
+| WhatsApp `[of]` Cloud | Embedded Signup no browser |
+| Instagram | `/gerenciador-conexoes?tab=instagram` + OAuth Meta |
 
 ### ManyFlow — regras críticas (ler `05-manyflow` + `05-nodes/*`)
-- Catálogo completo: `references/05-nodes/` (triggers, logic, responses, integrations). MCP: `describe_manyflow_nodes` (opcional `nodeType`).
+- Catálogo completo: `references/05-nodes/` (triggers, logic, responses, integrations).
 - **Menu WhatsApp — regra dura:** instância **`[of]` oficial** → **nunca** menu “1/2/3”. Usar **botões interativos (máx. 3)** ou **lista interativa (máx. 10 rows)** + Condição `whatsappInteractive` + sync. Heurística: ≤3 opções → botões; 4–10 → lista; >10 → perguntar (dividir / paginar). Só **`[no]` Evolution** pode usar menu numerado + `keywords` EXATO.
 - **Dois nós distintos:** `condition` vs `webhookCondition`.
 - **Condição — 6 modos:** keywords EXATO | anyMessage | instagramPostback | whatsappInteractive | instagramFollower | hasCrmLabel (etiqueta CRM; handles `output-has-label` / `output-missing-label`).
@@ -66,7 +66,7 @@ OnlyFlow, ManyFlow, conectar WhatsApp/Instagram, QR Evolution, Embedded Signup, 
 ### Desambiguação rápida
 | Pedido | Onde |
 |--------|------|
-| Conectar WhatsApp / Instagram | `/gerenciador-conexoes` (+ MCP tools de conexão) |
+| Conectar WhatsApp / Instagram | `/gerenciador-conexoes` (só UI) |
 | Disparo Evolution | `/disparos` |
 | Disparo oficial / template Meta | `/disparo-api` |
 | API REST / curl | `/documentacao` (só se pedirem) |
@@ -80,11 +80,11 @@ OnlyFlow, ManyFlow, conectar WhatsApp/Instagram, QR Evolution, Embedded Signup, 
 - Relatório → `recipes/recipe-report.md`
 - Disparo oficial (lista + variáveis) → `recipes/recipe-official-dispatch.md`
 
-### Skill vs Conector MCP (Claude)
-- **Skill** = ensina UI (Condição, sync botões, rotas, Embedded Signup). Baixar em `/conta/skill`.
-- **MCP** = executa na API (incl. conectar Evolution/Instagram). Preferir OAuth (colar só a URL do MCP); `ofc_…` + `x-api-key` é método avançado. Ver `09-mcp-connector.pt.md`.
-- Preferir MCP para QR Evolution e link OAuth Instagram; oficial Meta → UI Embedded Signup.
-- Nunca pedir password WhatsApp/Instagram nem colar o token no chat; o token configura-se no Connectors do Claude.
+### Este plugin (diretório Claude)
+- **Só skill** — ensina UI (Condição, sync botões, rotas, Embedded Signup) e gera artefactos.
+- **Sem MCP** neste pacote — não chama a API OnlyFlow nem envia mensagens. Ver `09-mcp-connector.pt.md`.
+- Conexões e disparos: orientar o utilizador a fazer na UI do app.
+- Nunca pedir password WhatsApp/Instagram nem tokens.
 
 ### Segurança
 Não pedir senha, JWT ou tokens. Não ativar fluxo em produção sem confirmação explícita do utilizador.
@@ -112,17 +112,17 @@ OnlyFlow, ManyFlow, connect WhatsApp/Instagram, Evolution QR, Embedded Signup, C
 2. **Configure** — **Menu → Route → Tab/Button → Action**  
 3. **Create artifact** (recipes)  
 4. **Operate the UI** only if the user is logged in and asks: build in ManyFlow; never type passwords; prefer saving **inactive**; show the flow before activating for production  
-5. **Connect a channel** (with MCP): Evolution QR, Instagram OAuth link, official via Embedded Signup in the browser — see `02-connections-whatsapp` and `02b-connections-instagram`
+5. **Connect a channel** (UI only): Evolution QR, Instagram OAuth, and official via Embedded Signup in the browser — see `02-connections-whatsapp` and `02b-connections-instagram`
 
 ### Connect channels (summary)
-| Channel | UI | MCP |
-|---------|----|-----|
-| WhatsApp `[no]` Evolution | `/gerenciador-conexoes` + QR | `create_evolution_instance` → QR → `get_instance` |
-| WhatsApp `[of]` Cloud | Embedded Signup in browser | Meta popup in UI; then `create_official_instance` if IDs available |
-| Instagram | `/gerenciador-conexoes?tab=instagram` | `create_instagram_instance` → `get_instagram_oauth_url` → open authUrl |
+| Channel | UI |
+|---------|----|
+| WhatsApp `[no]` Evolution | `/gerenciador-conexoes` + phone QR |
+| WhatsApp `[of]` Cloud | Embedded Signup in the browser |
+| Instagram | `/gerenciador-conexoes?tab=instagram` + Meta OAuth |
 
 ### ManyFlow — critical rules (see `05-manyflow` + `05-nodes/*`)
-- Full catalog: `references/05-nodes/`. MCP: `describe_manyflow_nodes` (optional `nodeType`).
+- Full catalog: `references/05-nodes/`.
 - **WhatsApp menu — hard rule:** official **`[of]`** → **never** “type 1/2/3”. Use **interactive buttons (max 3)** or **interactive list (max 10 rows)** + Condition `whatsappInteractive` + sync. Heuristic: ≤3 options → buttons; 4–10 → list; >10 → ask (split/paginate). Only **`[no]` Evolution** may use numbered text + exact `keywords`.
 - **Two nodes:** `condition` vs `webhookCondition`.
 - **Condition — 6 modes:** exact keywords | anyMessage | instagramPostback | whatsappInteractive | instagramFollower | hasCrmLabel (CRM label; handles `output-has-label` / `output-missing-label`).
@@ -135,11 +135,11 @@ OnlyFlow, ManyFlow, connect WhatsApp/Instagram, Evolution QR, Embedded Signup, C
 - Report → `recipes/recipe-report.md`
 - Official dispatch → `recipes/recipe-official-dispatch.md`
 
-### Skill vs MCP connector (Claude)
-- **Skill** = teaches UI rules (Condition, Embedded Signup). Download at `/conta/skill`.
-- **MCP** = executes API actions (including Evolution/Instagram connect). Prefer OAuth (paste MCP URL only); `ofc_…` + `x-api-key` is advanced. See `09-mcp-connector.en.md`.
-- Prefer MCP for Evolution QR and Instagram OAuth link; official Meta → UI Embedded Signup.
-- Never ask for WhatsApp/Instagram passwords or paste the connector token into chat.
+### This plugin (Claude directory)
+- **Skill only** — teaches UI rules (Condition, Embedded Signup) and generates artifacts.
+- **No MCP** in this package — does not call the OnlyFlow API or send messages. See `09-mcp-connector.en.md`.
+- Connections and dispatches: guide the user to do them in the web app UI.
+- Never ask for WhatsApp/Instagram passwords or tokens.
 
 ### Safety
 Do not ask for passwords or tokens. Do not activate a production flow without explicit user confirmation.
