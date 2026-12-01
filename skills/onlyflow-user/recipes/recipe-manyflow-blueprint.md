@@ -1,31 +1,29 @@
-# Recipe: ManyFlow blueprint
+# Recipe: ManyFlow blueprint (Official WhatsApp)
 
-When the user asks to **create** a flow, output a blueprint matching the **real** Condition node (no Yes/No else). Ask: channel (Evolution `[no]` vs Official `[of]`), plan, goal.
+When the user asks to **create** a flow, output a blueprint for **Official WhatsApp Cloud** (`[of]`). Ask for: plan, goal, number of menu options.
 
-**Menu selection (hard rule):**
-- If instance is **`[of]`**: do **not** ask “buttons or numbered menu”. Always interactive: **buttons (max 3)** or **list (max 10)**. Heuristic: ≤3 → buttons; 4–10 → list; >10 → ask how to split.
-- If instance is **`[no]`**: numbered text menu + exact `keywords` is OK.
-
-If MCP is available, call `describe_manyflow_nodes` (catalog or specific `nodeType`) before inventing node `data` / handles. For Condition-only compat: `describe_condition_nodes`.
+**Menu selection (hard rule for `[of]`):**
+- Do **not** use “type 1/2/3” text menus.
+- Always interactive: **buttons (max 3)** or **list (max 10)**.
+- Heuristic: ≤3 → buttons; 4–10 → list; >10 → ask how to split.
 
 **Apply in app:** `https://app.onlyflow.com.br/manyflow`  
-If operating the UI: deactivate first (or leave inactive), save often, use Organizar fluxo, never type passwords.
+If operating the UI: prefer inactive until user approves, save often, never type passwords.
 
-## Condition modes cheat-sheet
+## Condition modes (Official / Meta-friendly)
 
-| Need | `matchMode` / node |
-|------|-------------------|
-| Exact text / numbered menu (**`[no]` only**) | `condition` → `keywords` |
-| Any next reply | `condition` → `anyMessage` (`output-any`) |
+| Need | Mode |
+|------|------|
+| Official WA buttons / list | `condition` → `whatsappInteractive` + sync |
+| Any next reply | `condition` → `anyMessage` |
 | IG postback buttons | `condition` → `instagramPostback` + sync |
-| Official WA buttons / list / dispatch QR (**`[of]`**) | `condition` → `whatsappInteractive` + sync |
 | IG follower check | `condition` → `instagramFollower` |
-| Gate by CRM label | `condition` → `hasCrmLabel` + `labelIds` |
-| Typebot/Webhook/FormFlow field | **`webhookCondition`** |
+| Gate by CRM label | `condition` → `hasCrmLabel` |
+| Typebot/Webhook/FormFlow field | `webhookCondition` |
 
 Full node docs: `references/05-nodes/*.md`.
 
-## A) Official `[of]` — default for any menu (buttons ≤3 or list ≤10)
+## Default blueprint — Official interactive menu
 
 ```markdown
 ### ManyFlow — {name} (oficial — botões ou lista)
@@ -35,37 +33,23 @@ Full node docs: `references/05-nodes/*.md`.
 **Safety:** Keep workflow **inactive** until user approves.
 
 #### Menu choice
-- {n} options, n≤3 → officialResponse interactive_* + officialButtons (max 3)
-- {n} options, 4≤n≤10 → officialResponse interactive_list + rows (max 10)
+- {n} options, n≤3 → officialResponse interactive buttons (max 3)
+- {n} options, 4≤n≤10 → officialResponse interactive_list (max 10 rows)
 - Never “digite 1/2/3” on [of]
 
 #### Nodes
 1. [whatsappTrigger] instance = {UI name} [of]
 2. [officialResponse] interactive buttons OR interactive_list
-3. [condition] matchMode = whatsappInteractive → **Sincronizar botões interativos**
+3. [condition] matchMode = whatsappInteractive → sync interactive buttons
 4. Actions per branch
 5. [end]
 ```
 
-## B) Numbered text menu (Evolution `[no]` only)
+## Webhook / FormFlow
 
-```markdown
-### ManyFlow — {name} (menu 1/2/3 — só [no])
-
-**Note:** Keywords EXACT. Do **not** use for official Cloud.
-
-#### Nodes
-1. [whatsappTrigger] [no]
-2. [response] menu 1/2/3
-3. [condition] keywords "1","2","3"
-4. [response] per output → [end]
-```
-
-## C) Webhook / Typebot / FormFlow → webhookCondition
-
-## D) Generic skeleton — never numbered menus on WhatsApp [of]
+Use `webhookCondition` for external payloads / FormFlow fields.
 
 ## Rules
-- Start plan: ManyFlow with edges unavailable.
-- Official `[of]` menus: path A only (never path B).
-- If user gives instance ID: ask for visible name `[of]`/`[no]`.
+- Start plan: ManyFlow with edges may be unavailable — confirm plan.
+- This directory plugin does not guide unofficial/paired-device WhatsApp menus.
+- If the user only has unofficial WhatsApp, say Official Cloud is required for the flows documented here.

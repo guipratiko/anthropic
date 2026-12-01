@@ -12,24 +12,19 @@ When the user asks for a **report**, dashboard, or KPIs, do not invent charts th
 
 | KPI | How to read it in OnlyFlow | Cadence |
 |-----|----------------------------|---------|
-| ... | `/inicio` / `/disparos` / `/disparo-api` / `/crm-flow` / `/formflow` / ManyFlow CSV | daily/weekly |
-
-**Suggested table (export manually or CSV where available):**
-| Date | Metric | Value | Notes |
-|------|--------|-------|-------|
+| ... | `/inicio` / `/disparo-api` / `/crm-flow` / `/formflow` | daily/weekly |
 
 **UI steps:**
 1. Open {route}
-2. Filter / select campaign or form
-3. Export or screenshot as needed
+2. Filter as needed
+3. Export or screenshot if available
 
 **Interpretation tips:** ...
 **Next actions if KPI is bad:** ...
 ```
 
 ## Mapping hints
-- Broadcast performance → `/disparos` or `/disparo-api`
+- Official delivery / templates UI → `/disparo-api`
 - Pipeline → `/crm-flow`
 - Form conversion → `/formflow`
-- Automation volume → ManyFlow contact list / CSV
 - Overall pulse → `/inicio`

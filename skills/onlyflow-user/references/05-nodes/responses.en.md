@@ -1,25 +1,23 @@
-# ManyFlow — Replies (`references/05-nodes/responses`)
+# ManyFlow — Responses
 
-Types: `response` | `officialResponse` | `instagramResponse` | `messengerResponse`
+Types covered in this plugin: `officialResponse` | `instagramResponse` | `messengerResponse`
 
-## Menu rule (read first)
+## Official WhatsApp `[of]` menus
+- **Interactive buttons** (max 3) **or** **interactive list** (max 10 rows)
+- Then: Condition `whatsappInteractive` + sync
+- **Never** “type 1 / 2 / 3”
+- Heuristic: 1–3 → buttons; 4–10 → list; >10 → ask
 
-| Instance | How to build a menu |
-|----------|---------------------|
-| WhatsApp **`[of]`** Cloud | Interactive **buttons (max 3)** or interactive **list (max 10 rows)** + Condition `whatsappInteractive` + sync. **Never** “type 1/2/3”. |
-| WhatsApp **`[no]`** Evolution | Numbered text + Condition exact `keywords`. |
+## officialResponse — Official WhatsApp
+- Cloud `[of]` instance
+- Types: `text` | `image_caption` | `video` | `file` | `location`
+- Buttons: `interactive_*` → `officialButtons` (max 3)
+- List: `interactive_list` → `officialListSections` (max 10)
+- CTA URL: `interactive_cta_*`
 
-Heuristic `[of]`: 1–3 → buttons; 4–10 → list; >10 → ask user.
+## instagramResponse — Instagram DM
+- `text` | `image` | `video` | `quick_replies` | `postback`
+- Postback → Condition `instagramPostback` + sync
 
-## response (Evolution)
-Text/media types; numbered menus **only** on `[no]`.
-Use **`responseInstanceId`** (Evolution `[no]`). MCP requires it (or inherits workflow/trigger). Not `instanceId` on this node.
-
-## officialResponse (Cloud)
-- **`responseInstanceId`** Cloud `[of]` **required** (MCP validates).
-- Buttons max **3** (`interactive_*` + `officialButtons`).
-- List max **10** rows (`interactive_list` + `officialListSections`).
-- Then Condition `whatsappInteractive` + sync. Never numbered menus on official.
-
-## instagramResponse / messengerResponse
-As before (postback → `instagramPostback`; Messenger after its trigger).
+## messengerResponse — Messenger
+- After `messengerDmTrigger`

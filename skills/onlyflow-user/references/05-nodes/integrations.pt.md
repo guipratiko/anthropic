@@ -2,8 +2,6 @@
 
 Tipos: `cnpjLookup` | `spreadsheet` | `webhookSend` | `openai` | `aiAgent`
 
-MCP: `describe_manyflow_nodes({ nodeType })`.
-
 ## cnpjLookup — Consulta CNPJ
 - `selectedFields`: subset das chaves disponíveis (defaults / todos / nenhum).
 - Escreve variáveis `$cnpj_*` (ex. razão/`tradeName` → `$cnpj_tradeName`) para usar em respostas seguintes.
@@ -19,7 +17,7 @@ MCP: `describe_manyflow_nodes({ nodeType })`.
 - Precisa caminho ligado a um gatilho para listar parâmetros.
 
 ## openai — OpenAI
-- `apiKey` (só na UI — **nunca** pedir/colar no chat MCP), `model`, `prompt`, `responseDelay`.
+- `apiKey` (só na UI — **nunca** pedir/colar no chat), `model`, `prompt`, `responseDelay`.
 - Prompt pontual no fluxo; não substitui o Agente IA da conta.
 
 ## aiAgent — Agente IA

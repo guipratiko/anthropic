@@ -1,27 +1,15 @@
-# Meta templates and Official Dispatch
+# Meta templates (WhatsApp Cloud)
 
 Route: **Official Broadcasts** → `/disparo-api`  
-Official instances: `/gerenciador-conexoes`
+App: `https://app.onlyflow.com.br/disparo-api`
 
-## What it is
-Sending via WhatsApp Cloud API with Meta-**approved** templates. Variables `{{1}}`, `{{2}}`, etc.
+## Create a template in the UI
+1. Official Broadcasts menu → `/disparo-api`
+2. Create template (HEADER, BODY, FOOTER, BUTTONS per Meta rules)
+3. Submit and wait for **APPROVED**
+4. Only use APPROVED templates in campaigns (the user runs sending in the UI)
 
-## Create / manage templates
-- On the official instance or Official Dispatch
-- Components: HEADER, BODY, FOOTER, BUTTONS (quick reply or CTA URL/phone)
-- Wait for Meta approval (hours/days)
-- Only send **APPROVED** templates
-
-## Official Dispatch
-1. Menu Official Broadcasts → `/disparo-api`
-2. Pick approved template + official instance
-3. Map `{{1}}`… variables to list columns
-4. Import contacts (CSV/paste), validate, start or schedule in the UI
-5. Track delivery/reports in that area
-
-For AI-assisted list + variables + start/schedule steps: see `recipes/recipe-official-dispatch.md`.
-
-## Difference
-- `/disparos` = Evolution, internal OnlyFlow templates (`$firstName`, etc.)
-- `/disparo-api` = Meta Cloud, official templates
-- `/documentacao` = REST for external systems (only if they ask for code)
+## Notes
+- Meta variables: `{{1}}`, `{{2}}`, …
+- Start plan: official WhatsApp blocked — confirm plan
+- This plugin does **not** build recipient lists or start sends

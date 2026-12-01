@@ -1,26 +1,38 @@
 # OnlyFlow
 
-Guide for the OnlyFlow platform, a WhatsApp and Instagram automation tool for businesses.
+Skill guide for the OnlyFlow web app (business automation with Official WhatsApp Cloud API, Instagram, ManyFlow and CRM).
 
 ## What it does
 
-This directory plugin is a **skill only**. It explains how to use the OnlyFlow web app step by step: connecting WhatsApp (official Cloud and Evolution) and Instagram, building ManyFlow automation workflows, creating message templates, planning dispatches, and working with the CRM.
+This Claude directory plugin is **skill only**. It explains how to use the OnlyFlow web app:
 
-It does **not** ship an MCP connector or call the OnlyFlow API. Claude teaches the UI and can generate artifacts (templates, workflow blueprints, reports) for you to apply in the browser at `https://app.onlyflow.com.br`.
+- Connect **Official WhatsApp Cloud** via Meta Embedded Signup
+- Connect Instagram via Meta OAuth
+- Build **ManyFlow** workflows (especially interactive buttons/lists on Official WhatsApp)
+- Draft **Meta message templates** for the user to create in the UI
+- Navigate CRM, FormFlow and related menus
+
+It does **not** include an MCP connector, does **not** send WhatsApp messages, and does **not** prepare or run bulk recipient campaigns. Those actions stay in the OnlyFlow web app under your account.
+
+## Out of scope for this directory plugin
+
+- Unofficial WhatsApp / paired-device (Evolution) setup or sending
+- Building caller-supplied phone/email lists for mass campaigns
+- Calling the OnlyFlow API
 
 ## How to use
 
-1. Install this plugin from the Claude directory, or in Claude Code:
+1. Install from the Claude directory, or in Claude Code:
    `/plugin install onlyflow@guipratiko/anthropic`
-2. Ask Claude things like "how do I create a WhatsApp official template in OnlyFlow?" or "explain the ManyFlow Condition node".
-3. Apply the steps or artifacts yourself in the OnlyFlow web app while logged in.
+2. Ask things like "how do I connect Official WhatsApp in OnlyFlow?" or "explain the ManyFlow Condition node for interactive buttons".
+3. Apply the steps yourself at `https://app.onlyflow.com.br` while logged in.
 
 ## Data
 
-The skill itself does not collect, store, or send personal data to OnlyFlow or any other service. It only uses the files bundled in this plugin.
+The skill does not collect, store, or send personal data. It only uses the files in this plugin.
 
-Privacy policy: https://onlyflow.com.br/politica-privacidade
-Terms: https://onlyflow.com.br/termos
-Support: https://wa.me/556293557070
+Privacy policy: https://onlyflow.com.br/politica-privacidade  
+Terms: https://onlyflow.com.br/termos  
+Support: https://wa.me/556293557070  
 
 License: MIT

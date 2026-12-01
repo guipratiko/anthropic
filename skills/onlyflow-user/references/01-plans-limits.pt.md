@@ -1,22 +1,11 @@
-# Planos e limites
+# Planos e limites (resumo)
 
-| Plano | WhatsApp Evolution | WhatsApp Oficial | Instagram | Agentes IA | ManyFlow (fluxos com arestas) |
-|-------|-------------------|------------------|-----------|------------|-------------------------------|
-| free | 0 | 0 | 0 | 0 | 0 |
-| start | 1 | 0 | 1 | 0 | 0 |
-| advance | 2 | 1 | 1 | 1 | 2 |
-| pro | 4 | 2 | 2 | 4 | 4 |
-| enterprise | ilimitado | ilimitado | ilimitado | ilimitado | ilimitado |
+Perguntar sempre o plano do utilizador antes de prometer módulos.
 
-## Start
-- API Oficial bloqueada (0 instâncias)
-- Agente de IA bloqueado
-- ManyFlow: 0 workflows com arestas
-- Disparos Evolution: máx. 1.000 contatos/mês
-- OnlyAI: só tutoriais (sem análise de dados)
+| Plano | WhatsApp Oficial | Instagram | ManyFlow (com ligações) |
+|-------|------------------|-----------|-------------------------|
+| Free / Start | 0 oficiais (bloqueado) | conforme conta | pode estar limitado |
+| Advance+ | Oficiais disponíveis | conforme conta | disponível |
+| Pro / Enterprise | Oficiais + extras | conforme conta | disponível |
 
-## Free
-Módulos premium pedem upgrade. Automações desativadas ao expirar o plano pago.
-
-## Enterprise
-Subutilizadores com permissões por módulo (instances, dispatches, manyflow, formflow, etc.).
+Confirmar na UI / faturação se houver dúvida. Este plugin não documenta campanhas com listas de destinatários fornecidas pelo utilizador.

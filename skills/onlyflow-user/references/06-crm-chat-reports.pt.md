@@ -1,27 +1,21 @@
 # Chat, CRM e relatórios (web)
 
-## Chat CRM — `/chat`
-Kanban de conversas WhatsApp/Instagram.
-- Colunas do chat: **Configurações → Kanban Chat** (não em `/chat` nem CRM Flow)
+## Chat — `/chat`
+Kanban de conversas.
+- Colunas: **Configurações → Kanban Chat**
 - Etiquetas: **Configurações → Etiquetas**
-- Métricas de conversas: Início (`/inicio`) e ferramentas do Chat conforme plano
 
 ## CRM comercial — `/crm-flow`
 Negócios, empresas, pipeline, atividades.
-- Etapas do funil: **Configurações → Kanban CRM**
-- Atividades: `/crm-flow/atividades` (filtros today|pending|overdue|completed)
+- Etapas: **Configurações → Kanban CRM**
+- Atividades: `/crm-flow/atividades`
 
-## Follow-up — `/follow-up`
-Sequências automáticas no CRM; **só Evolution**, não Cloud.
-
-## Onde ver “relatórios”
+## Onde ver métricas
 | Objetivo | Onde |
 |----------|------|
 | Visão geral | `/inicio` |
-| Campanhas Evolution | `/disparos` (estado/histórico do disparo) |
-| Campanhas oficiais | `/disparo-api` (entrega) |
-| Formulários | `/formflow` (dashboard + respostas) |
-| Contatos num workflow | ManyFlow → lista de contactos do fluxo (CSV) |
-| Pipeline comercial | `/crm-flow` |
+| Templates / entrega oficial | `/disparo-api` |
+| Formulários | `/formflow` |
+| Pipeline | `/crm-flow` |
 
-Ao pedir relatório: definir pergunta de negócio → KPIs → ecrã OnlyFlow → cadência (diário/semanal).
+Ao pedir relatório: pergunta de negócio → KPIs → ecrã OnlyFlow → cadência. Não inventar ecrãs.

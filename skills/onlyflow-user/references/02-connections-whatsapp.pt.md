@@ -1,28 +1,22 @@
-# Instâncias WhatsApp (web)
+# WhatsApp Oficial (Cloud / Meta) — UI
 
-Rota UI: **Instâncias** → `/gerenciador-conexoes`  
+Rota: **Instâncias** → `/gerenciador-conexoes`  
 App: `https://app.onlyflow.com.br/gerenciador-conexoes`
 
-Rótulos: **`[of]`** = oficial Cloud · **`[no]`** = Evolution (não oficial).
+Este plugin do diretório cobre **apenas** WhatsApp **oficial Cloud** (`[of]`), via API Business da Meta.
 
-## Evolution (não oficial) `[no]`
+## Ligar WhatsApp Oficial `[of]`
 
-1. Gerenciador de Conexões → criar/conectar WhatsApp Evolution  
-2. Escaneiar QR no telemóvel (WhatsApp → Aparelhos ligados)  
-3. Estado **conectado** necessário para `/disparos`, ManyFlow (gatilho WhatsApp) e Follow-up  
+1. Abrir `/gerenciador-conexoes`
+2. Iniciar **Embedded Signup** (popup Meta/Facebook)
+3. Concluir até a conta WABA e o número ficarem ligados
+4. Usar em templates Meta, ManyFlow (resposta oficial / botões interativos) e CRM
 
-Não pedir a password do WhatsApp; só o scan do QR na UI.
+Notas:
+- Plano **Start: 0 oficiais** (bloqueado) — confirmar plano do utilizador
+- O popup Meta corre só no browser OnlyFlow
+- Nunca pedir password do Facebook/WhatsApp
 
-## API Oficial (Cloud / Meta) `[of]`
+## Fora do âmbito deste plugin
 
-1. Gerenciador de Conexões → **Embedded Signup** (popup Meta/Facebook)  
-2. Concluir até obter WABA + número  
-3. Usar em `/disparo-api`, templates Meta, nó ManyFlow "Resposta WhatsApp Oficial"  
-4. Plano **Start: 0 oficiais** (bloqueado)  
-
-O popup Meta corre só no browser OnlyFlow.
-
-## Boas práticas
-- Nomear instâncias de forma clara (ex.: "Vendas SP")  
-- Não misturar campanhas Evolution e Cloud no mesmo pedido sem esclarecer o canal  
-- Neste plugin do diretório: orientar sempre pela UI (sem API/MCP)  
+Guias de WhatsApp não oficial / aparelho pareado e campanhas com listas de destinatários fornecidas pelo utilizador **não** fazem parte deste plugin do diretório. Orientar o utilizador a usar só a UI do app para esses casos, sem detalhar listas de telefones aqui.

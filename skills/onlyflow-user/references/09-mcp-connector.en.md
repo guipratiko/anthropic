@@ -1,20 +1,11 @@
-# MCP connector (outside this directory plugin)
+# No MCP connector in this plugin
 
-This Claude directory plugin is **skill-only** (UI guidance). It does **not** include an MCP connector.
+This Claude directory plugin is **skill only** (UI guidance).
 
-If you later need API access (list instances, create workflows via API, etc.), that is a **separate** setup under Account → Connectors (`https://onlyflow.com.br/conta/connectors`), outside this directory package. In this plugin, **always prefer the web UI**.
-
-## What this plugin does
+It does not include MCP, does not call the OnlyFlow API, does not send messages, and does not build campaigns from recipient lists.
 
 | Need | Use |
 |------|-----|
-| Explain UI, Menu → route → tab, ManyFlow rules | **Skill** `onlyflow-user` |
-| Create template / flow / report | **Artifact** (recipes) for the user to apply in the browser |
-| Connect WhatsApp / Instagram | **UI only** at `/gerenciador-conexoes` |
-| Dispatches and sending | **UI only** in the OnlyFlow app (this plugin does not send messages) |
-
-## Safety
-
-- Do not ask for WhatsApp/Instagram passwords or tokens.
-- Do not start live campaigns without explicit user confirmation in the UI.
-- Do not invent routes or buttons that are not in the app.
+| Explain UI / ManyFlow / Meta templates | This skill |
+| Connect Official WhatsApp / Instagram | Meta UI at `/gerenciador-conexoes` |
+| Send or run campaigns | Only the user in the web app UI |

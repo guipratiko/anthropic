@@ -1,35 +1,29 @@
 # OnlyFlow — overview (web)
 
-OnlyFlow is a multichannel marketing and support automation platform: WhatsApp (Evolution and Official Meta Cloud API), Instagram, CRM, broadcasts, ManyFlow, AI Agent, FormFlow, and more.
+OnlyFlow is a business automation platform: Official WhatsApp Cloud (Meta API), Instagram, CRM, ManyFlow, FormFlow and more.
+
+**Scope of this directory plugin:** guide the UI for Official WhatsApp, Instagram (Meta OAuth), ManyFlow, Meta templates and CRM. It does not send messages or build campaigns from caller-supplied recipient lists.
 
 ## Where to open
-- App (login + modules): `https://app.onlyflow.com.br`
-- Marketing / account (billing, skill): `onlyflow.com.br` — **not** the app
+- App: `https://app.onlyflow.com.br`
+- Marketing / account site: `onlyflow.com.br` — **not** the app
 - ManyFlow and Chat need ~820 px width
 
-## Modules (sidebar)
+## Useful modules (side menu)
 
 | Menu | Route | Notes |
 |------|-------|--------|
-| Home | `/inicio` | Dashboard, metrics, news |
-| Connections | `/gerenciador-conexoes` | WhatsApp Evolution, Official, Instagram, Messenger, MailFlow |
-| Broadcasts | `/disparos` | Evolution campaigns (non-official) |
-| Official Broadcasts | `/disparo-api` | Meta templates / Cloud API |
-| Chat | `/chat` | Conversation kanban |
-| Commercial CRM | `/crm-flow` | Deals, companies, pipeline |
-| Follow-up | `/follow-up` | Sequences (Evolution only) |
+| Home | `/inicio` | Dashboard |
+| Connections | `/gerenciador-conexoes` | Official WhatsApp, Instagram (Meta OAuth) |
+| Official Broadcasts | `/disparo-api` | Meta templates / Cloud API (user operates in the UI) |
+| Chat | `/chat` | Conversations |
+| CRM | `/crm-flow` | Deals and pipeline |
 | ManyFlow | `/manyflow` | Visual workflows |
-| AI Agent | `/agente-ia` | Bot that answers customers |
-| Instagram | `/gerenciador-instagram` | DMs and comments |
-| Scraping Flow | `/scraping` | Prospecting |
-| FormFlow | `/formflow` | Forms and public link |
-| Group Flow | `/gerenciador-grupos` | WhatsApp groups |
-| Documentation | `/documentacao` | REST API by token (integrations) |
-| Settings | `/configuracoes` | Profile, kanban, team, billing |
+| FormFlow | `/formflow` | Forms |
+| Settings | `/configuracoes` | Profile, team, billing |
 
-OnlyAI = yellow floating assistant (helps the user). Do not confuse with AI Agent.
+OnlyAI = floating help button. Do not confuse with AI Agent.
 
-## Channels
-- WhatsApp Evolution (QR)
-- WhatsApp Cloud / Official API (Embedded Signup, templates)
-- Instagram Business, Messenger, MailFlow
+## Channels covered here
+- WhatsApp Cloud / Official API (Embedded Signup, Meta templates)
+- Instagram Business (Meta OAuth)

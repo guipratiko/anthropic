@@ -1,27 +1,21 @@
-# Chat, CRM, and reports (web)
+# Chat, CRM and reports (web)
 
-## Chat CRM — `/chat`
-WhatsApp/Instagram conversation kanban.
-- Chat columns: **Settings → Chat Kanban** (not in `/chat` or CRM Flow)
-- Tags: **Settings → Tags**
-- Conversation metrics: Home (`/inicio`) and Chat tools per plan
+## Chat — `/chat`
+Conversation board.
+- Columns: **Settings → Chat Kanban**
+- Labels: **Settings → Labels**
 
-## Commercial CRM — `/crm-flow`
+## CRM — `/crm-flow`
 Deals, companies, pipeline, activities.
-- Funnel stages: **Settings → CRM Kanban**
-- Activities: `/crm-flow/atividades` (filters today|pending|overdue|completed)
+- Stages: **Settings → CRM Kanban**
+- Activities: `/crm-flow/atividades`
 
-## Follow-up — `/follow-up`
-CRM sequences; **Evolution only**, not Cloud.
-
-## Where to find “reports”
+## Where to read metrics
 | Goal | Where |
-|------|--------|
+|------|-------|
 | Overview | `/inicio` |
-| Evolution campaigns | `/disparos` (broadcast status/history) |
-| Official campaigns | `/disparo-api` (delivery) |
-| Forms | `/formflow` (dashboard + responses) |
-| Contacts in a workflow | ManyFlow → workflow contact list (CSV) |
-| Sales pipeline | `/crm-flow` |
+| Official templates / delivery | `/disparo-api` |
+| Forms | `/formflow` |
+| Pipeline | `/crm-flow` |
 
-When asked for a report: business question → KPIs → OnlyFlow screen → cadence (daily/weekly).
+When asked for a report: business question → KPIs → OnlyFlow screen → cadence. Do not invent screens.

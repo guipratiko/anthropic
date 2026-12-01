@@ -1,26 +1,19 @@
-# ManyFlow — Triggers (`references/05-nodes/triggers`)
+# ManyFlow — Triggers
 
 Types: `whatsappTrigger` | `instagramDmTrigger` | `messengerDmTrigger` | `typebotTrigger` | `webhookTrigger` | `formFlowTrigger`
 
-MCP: `describe_manyflow_nodes({ nodeType: "…" })`.
-
 ## whatsappTrigger
-- Instance picker shows **name** + official `[of]` / Evolution `[no]`.
-- Cloud only: `listenOfficialDispatchButtons` + APPROVED template with quick replies → `officialDispatchButtons`.
-- Branch with Condition `whatsappInteractive` + sync.
-- On **`[of]`**: flow menus = buttons (≤3) or list (≤10) via `officialResponse` — never “type 1/2/3”.
-- Do not invent Instagram-style `triggerType` on this node.
+- In this plugin: use **official `[of]`** instances
+- Flow menus = buttons (≤3) or list (≤10) via `officialResponse` — **never** “type 1/2/3”
+- Optional Cloud: listen to official template buttons → then Condition `whatsappInteractive`
 
 ## instagramDmTrigger
-- `triggerType`: `all` | `keyword` | `automation` (+ automation snapshot fields).
-- Pairs: `instagramResponse`, Condition `instagramPostback` / `instagramFollower`.
+- `all` | `keyword` | `automation`
+- Pair with `instagramResponse`, Condition `instagramPostback` / `instagramFollower`
 
 ## messengerDmTrigger
-- `triggerType`: `all` | `keyword`. Pairs: `messengerResponse`.
+- `all` | `keyword`
+- Pair with `messengerResponse`
 
-## typebotTrigger / webhookTrigger
-- Generated webhook URL + optional secret + field mapping/listen.
-- Branch payload with **webhookCondition**.
-
-## formFlowTrigger
-- Published form: `formId`, WhatsApp/name field ids, `selectedFieldIds`.
+## typebotTrigger / webhookTrigger / formFlowTrigger
+- External payload → branch with **webhookCondition**

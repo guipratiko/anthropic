@@ -2,12 +2,14 @@
 
 When the user asks to **create** an official template, output in this structure (PT or EN matching the user). Ask for: business niche, language (`pt_BR` default), category if unclear, and plan (Official API needs Advance+).
 
+This recipe drafts template **copy** for the user to paste in the UI. It does **not** send messages or build recipient lists.
+
 ## Output format
 
 ```markdown
 ### Template Meta — {nome_sugerido}
 
-**Apply in OnlyFlow:** Menu Disparos Oficial → `/disparo-api` (or official instance templates) → Create template → wait for Meta APPROVED → use in campaign.
+**Apply in OnlyFlow:** Menu Disparos Oficial → `/disparo-api` → Create template → wait for Meta APPROVED.
 
 | Field | Value |
 |-------|--------|
@@ -29,11 +31,11 @@ When the user asks to **create** an official template, output in this structure 
 **Meta rejection tips:** no prohibited claims; clear opt-out for marketing; variables must make sense in context.
 
 **UI steps:**
-1. Connections → official instance connected
-2. `/disparo-api` or instance templates → create
+1. Connections → official instance connected (Embedded Signup)
+2. `/disparo-api` → create template
 3. Paste fields above → submit for approval
-4. When APPROVED → create official dispatch
+4. When APPROVED → the user creates any campaign themselves in the UI
 ```
 
-## Also offer
-If the user only has Evolution (Start), provide an **Evolution template** for `/disparos` using `$firstName` instead of `{{1}}`, and explain Official is blocked on Start.
+## If Official is unavailable
+If the plan has no Official WhatsApp (e.g. Start), say so and do **not** offer unofficial/paired-device alternatives in this directory plugin.

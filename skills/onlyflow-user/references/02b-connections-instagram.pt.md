@@ -1,20 +1,12 @@
-# Instagram (web + MCP)
+# Instagram — UI (Meta OAuth)
 
-Rota UI: `/gerenciador-conexoes?tab=instagram`  
+Rota: `/gerenciador-conexoes?tab=instagram`  
 App: `https://app.onlyflow.com.br/gerenciador-conexoes?tab=instagram`
 
-## UI
+## Passos
+
 1. Gerenciador de Conexões → aba Instagram  
-2. Criar conexão → autorizar na Meta (OAuth Instagram)  
-3. Estado conectado necessário para módulos Instagram (publicação/DM conforme plano)  
+2. Criar conexão → autorizar na Meta (OAuth Instagram no browser)  
+3. Confirmar estado conectado antes de usar módulos Instagram  
 
-## MCP (scopes `instagram:write` / `instagram:read`)
-1. `create_instagram_instance()` — cria registo vazio  
-2. `get_instagram_oauth_url({ instanceId })` → devolve `authUrl`  
-3. Pedir ao utilizador para **abrir authUrl no browser** e autorizar (nunca pedir password)  
-4. `list_instagram_instances` para confirmar  
-5. Guia: `get_connection_guide({ channel: "instagram" })`  
-
-## Notas
-- OAuth Instagram é sempre no browser Meta; o MCP só inicia e devolve o link.  
-- Plano/limites: confirmar plano do user antes de prometer várias contas.  
+Nunca pedir a password do Instagram. Confirmar o plano do utilizador antes de prometer várias contas.

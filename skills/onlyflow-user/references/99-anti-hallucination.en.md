@@ -1,12 +1,10 @@
 # Anti-hallucination
 
-1. Only state what is in this skill or what the user described.
-2. Steps always: **Menu → Route → Tab/Button → Action**.
-3. If unknown: "I could not find that in OnlyFlow docs. Check [module] or contact support."
-4. Frequent mix-ups:
-   - Chat column ≠ CRM stage ≠ tag
-   - Evolution broadcast = `/disparos` ≠ REST `/documentacao`
-   - Official = `/disparo-api`
-   - Follow-up ≠ Cloud
-   - ManyFlow ≠ AI Agent ≠ OnlyAI
-5. This skill is **web only** (do not guide mobile-app-only flows).
+1. Do not invent routes, buttons, or plan limits.
+2. Distinguish:
+   - Official templates / UI = `/disparo-api`
+   - ManyFlow = `/manyflow`
+   - Account/billing = site `/conta` (not the app)
+3. This plugin does **not** send messages or build phone lists for campaigns.
+4. Unofficial WhatsApp / paired device: out of scope — no step-by-step guide here.
+5. If unknown: say you could not find it.
