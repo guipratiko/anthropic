@@ -1,0 +1,9 @@
+{
+  "name": "onlyflow",
+  "displayName": "OnlyFlow",
+  "version": "1.5.4",
+  "description": "Guides OnlyFlow users through WhatsApp, Instagram, ManyFlow, templates, dispatches and CRM in the web app, and connects to the OnlyFlow API through the MCP connector.",
+  "author": { "name": "OnlyFlow", "url": "https://onlyflow.com.br" },
+  "privacyPolicyUrl": "https://onlyflow.com.br/politica-privacidade",
+  "license": "MIT"
+}
