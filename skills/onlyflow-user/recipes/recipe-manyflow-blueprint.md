@@ -1,20 +1,20 @@
-# Recipe: ManyFlow blueprint (Official WhatsApp)
+# Recipe: ManyFlow blueprint
 
-When the user asks to **create** a flow, output a blueprint for **Official WhatsApp Cloud** (`[of]`). Ask for: plan, goal, number of menu options.
+When the user asks to **create** a flow, output a blueprint. Ask: channel (`[of]` vs `[no]`), plan, goal, number of menu options.
 
-**Menu selection (hard rule for `[of]`):**
-- Do **not** use “type 1/2/3” text menus.
-- Always interactive: **buttons (max 3)** or **list (max 10)**.
-- Heuristic: ≤3 → buttons; 4–10 → list; >10 → ask how to split.
+**Menu selection:**
+- **`[of]`**: never “type 1/2/3”. Always interactive buttons (max 3) or list (max 10). Heuristic: ≤3 → buttons; 4–10 → list; >10 → ask how to split.
+- **`[no]`**: prefer clickable `interactive_buttons` / `interactive_list` + `whatsappInteractive`. Numbered + `keywords` is fallback only.
 
 **Apply in app:** `https://app.onlyflow.com.br/manyflow`  
 If operating the UI: prefer inactive until user approves, save often, never type passwords.
 
-## Condition modes (Official / Meta-friendly)
+## Condition modes
 
 | Need | Mode |
 |------|------|
-| Official WA buttons / list | `condition` → `whatsappInteractive` + sync |
+| WA buttons / list (`[of]` or `[no]` clickable) | `condition` → `whatsappInteractive` + sync |
+| Numbered menu fallback (`[no]` only) | `condition` → `keywords` |
 | Any next reply | `condition` → `anyMessage` |
 | IG postback buttons | `condition` → `instagramPostback` + sync |
 | IG follower check | `condition` → `instagramFollower` |
@@ -23,7 +23,7 @@ If operating the UI: prefer inactive until user approves, save often, never type
 
 Full node docs: `references/05-nodes/*.md`.
 
-## Default blueprint — Official interactive menu
+## A) Official `[of]` — interactive menu
 
 ```markdown
 ### ManyFlow — {name} (oficial — botões ou lista)
@@ -45,11 +45,33 @@ Full node docs: `references/05-nodes/*.md`.
 5. [end]
 ```
 
-## Webhook / FormFlow
+## B) Evolution `[no]` — preferred clickable menu
+
+```markdown
+### ManyFlow — {name} (Evolution — botões ou lista)
+
+**Prerequisites:** Evolution instance [no]; visible name confirmed.
+
+**Safety:** Keep workflow **inactive** until user approves.
+
+#### Menu choice
+- {n} options, n≤3 → response interactive_buttons (max 3)
+- {n} options, 4≤n≤10 → response interactive_list (max 10)
+- Optional responseInteractiveTitle; leave empty to avoid duplicating content
+
+#### Nodes
+1. [whatsappTrigger] instance = {UI name} [no]
+2. [response] interactive_buttons OR interactive_list
+3. [condition] matchMode = whatsappInteractive → sync interactive buttons
+4. Actions per branch
+5. [end]
+```
+
+## C) Webhook / FormFlow
 
 Use `webhookCondition` for external payloads / FormFlow fields.
 
 ## Rules
 - Start plan: ManyFlow with edges may be unavailable — confirm plan.
-- This directory plugin does not guide unofficial/paired-device WhatsApp menus.
-- If the user only has unofficial WhatsApp, say Official Cloud is required for the flows documented here.
+- Official `[of]` menus: path A only.
+- Evolution `[no]` menus: path B preferred.

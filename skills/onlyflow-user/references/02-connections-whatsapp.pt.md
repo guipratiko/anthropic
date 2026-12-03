@@ -17,6 +17,6 @@ Notas:
 - O popup Meta corre só no browser OnlyFlow
 - Nunca pedir password do Facebook/WhatsApp
 
-## Fora do âmbito deste plugin
-
-Guias de WhatsApp não oficial / aparelho pareado e campanhas com listas de destinatários fornecidas pelo utilizador **não** fazem parte deste plugin do diretório. Orientar o utilizador a usar só a UI do app para esses casos, sem detalhar listas de telefones aqui.
+## Notas
+- Ligar Evolution `[no]` (QR) e campanhas com listas de destinatários: o utilizador opera na UI do app; este plugin **não** detalha listas de telefones.
+- Menus ManyFlow em instância `[no]` (botões/lista clicáveis): ver `05-nodes/responses` e `05-manyflow`.

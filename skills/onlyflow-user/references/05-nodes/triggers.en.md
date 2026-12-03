@@ -3,9 +3,10 @@
 Types: `whatsappTrigger` | `instagramDmTrigger` | `messengerDmTrigger` | `typebotTrigger` | `webhookTrigger` | `formFlowTrigger`
 
 ## whatsappTrigger
-- In this plugin: use **official `[of]`** instances
-- Flow menus = buttons (≤3) or list (≤10) via `officialResponse` — **never** “type 1/2/3”
-- Optional Cloud: listen to official template buttons → then Condition `whatsappInteractive`
+- Instance **`[of]`** or **`[no]`**
+- Clickable menus: `[of]` → `officialResponse`; `[no]` → `response` `interactive_buttons`/`interactive_list` — then Condition `whatsappInteractive`
+- **`[of]`**: **never** “type 1/2/3”
+- Optional Cloud: listen to official template buttons → `whatsappInteractive`
 
 ## instagramDmTrigger
 - `all` | `keyword` | `automation`

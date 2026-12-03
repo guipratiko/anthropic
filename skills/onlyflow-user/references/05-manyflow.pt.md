@@ -13,16 +13,15 @@ Editor: ~820 px.
 | Respostas | [`05-nodes/responses.pt.md`](05-nodes/responses.pt.md) |
 | Integrações | [`05-nodes/integrations.pt.md`](05-nodes/integrations.pt.md) |
 
-Este plugin do diretório foca **WhatsApp Oficial `[of]`** (botões/lista interativos).
-
 ## Criar / editar com segurança
 1. Criar Workflow → nós → arestas → Salvar.
 2. Preferir **inativo** até o user confirmar.
 3. Desativar pode recarregar do servidor e apagar alterações não salvas.
 4. Organizar fluxo após ligar nós.
 
-## Regras críticas (menus oficiais)
-- Instância **`[of]`** → botões interativos (máx. 3) **ou** lista (máx. 10) + Condição `whatsappInteractive` + sync.
-- **Proibido** “digite 1 / 2 / 3” no oficial.
+## Regras críticas (menus)
+- **`[of]`** → `officialResponse` botões (máx. 3) ou lista (máx. 10) + Condição `whatsappInteractive` + sync. **Proibido** “digite 1 / 2 / 3”.
+- **`[no]`** Evolution → preferir `response` `interactive_buttons` / `interactive_list` + `whatsappInteractive` + sync. `responseInteractiveTitle` opcional (se vazio, não repetir o corpo). Numerado + `keywords` só como fallback.
+- Heurística: 1–3 → botões; 4–10 → lista; >10 → perguntar.
 - Payload Typebot/Webhook/FormFlow → `webhookCondition`.
 - Blueprint: `recipes/recipe-manyflow-blueprint.md`.

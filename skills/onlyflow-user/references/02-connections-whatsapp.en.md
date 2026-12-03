@@ -17,6 +17,6 @@ Notes:
 - The Meta popup runs only in the OnlyFlow browser
 - Never ask for Facebook/WhatsApp passwords
 
-## Out of scope for this plugin
-
-Unofficial WhatsApp / paired-device setup and campaigns with caller-supplied recipient lists are **not** part of this directory plugin. Point the user to the web app UI for those cases without documenting phone lists here.
+## Notes
+- Connecting Evolution `[no]` (QR) and campaigns with caller-supplied recipient lists: user operates in the app UI; this plugin **does not** document phone lists.
+- ManyFlow menus on `[no]` (clickable buttons/list): see `05-nodes/responses` and `05-manyflow`.

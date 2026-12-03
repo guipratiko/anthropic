@@ -13,16 +13,15 @@ Editor: ~820 px.
 | Responses | [`05-nodes/responses.en.md`](05-nodes/responses.en.md) |
 | Integrations | [`05-nodes/integrations.en.md`](05-nodes/integrations.en.md) |
 
-This directory plugin focuses on **Official WhatsApp `[of]`** (interactive buttons/lists).
-
 ## Create / edit safely
 1. Create Workflow → nodes → edges → Save.
 2. Prefer **inactive** until the user confirms.
 3. Deactivating may reload from the server and drop unsaved changes.
 4. Organize the flow after linking nodes.
 
-## Critical rules (official menus)
-- **`[of]`** instance → interactive buttons (max 3) **or** list (max 10) + Condition `whatsappInteractive` + sync.
-- **Never** “type 1 / 2 / 3” on official WhatsApp.
+## Critical rules (menus)
+- **`[of]`** → `officialResponse` buttons (max 3) or list (max 10) + Condition `whatsappInteractive` + sync. **Never** “type 1 / 2 / 3”.
+- **`[no]`** Evolution → prefer `response` `interactive_buttons` / `interactive_list` + `whatsappInteractive` + sync. Optional `responseInteractiveTitle` (if empty, do not repeat body). Numbered + `keywords` is fallback only.
+- Heuristic: 1–3 → buttons; 4–10 → list; >10 → ask.
 - Typebot/Webhook/FormFlow payload → `webhookCondition`.
 - Blueprint: `recipes/recipe-manyflow-blueprint.md`.

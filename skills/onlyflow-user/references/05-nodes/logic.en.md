@@ -4,7 +4,8 @@ Types: `condition` | `webhookCondition` | `delay` | `moveContact` | `addLabel` |
 
 ## condition
 - Useful modes here: `anyMessage` | `instagramPostback` | `whatsappInteractive` | `instagramFollower` | `hasCrmLabel`
-- On WhatsApp **`[of]`**, menus always use `whatsappInteractive` (buttons ≤3 or list ≤10). **Never** “type 1/2/3”.
+- Clickable menus → `whatsappInteractive` + sync (`officialResponse` **or** Evolution `response` `interactive_buttons`/`interactive_list`).
+- **`[of]`**: **never** “type 1/2/3”. **`[no]`**: prefer buttons/list; numbered + `keywords` is fallback only.
 
 ## webhookCondition
 - One `sourceField`; rules `eq` | `contains` | `neq` | `empty` | `gt` | `regex`

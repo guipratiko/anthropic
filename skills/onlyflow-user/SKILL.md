@@ -5,23 +5,24 @@ description: >
   (Menu → route → tab → action), connect Official WhatsApp Cloud (Meta Embedded Signup)
   and Instagram (Meta OAuth), create artifacts (Meta templates, ManyFlow blueprints,
   reports), and when logged in assemble ManyFlow UI (never type passwords). Triggers:
-  OnlyFlow, ManyFlow, WhatsApp oficial, Embedded Signup, Instagram, Condição, template
-  Meta, CRM, FormFlow. Directory plugin is skill-only (no MCP, no bulk send, no unofficial WhatsApp).
+  OnlyFlow, ManyFlow, WhatsApp oficial, Evolution, Embedded Signup, Instagram, Condição,
+  botões interativos, template Meta, CRM, FormFlow. Directory plugin is skill-only
+  (no MCP, no bulk send).
 ---
 
 # OnlyFlow User Skill (Web)
 
-Use this skill when the user asks how to use OnlyFlow, configure Official WhatsApp/CRM, or wants Meta templates / ManyFlow blueprints for the UI.
+Use this skill when the user asks how to use OnlyFlow, configure WhatsApp/CRM, or wants Meta templates / ManyFlow blueprints for the UI.
 
 ## Scope
 
-- **In scope:** OnlyFlow **web app** at `https://app.onlyflow.com.br`. Explain, UI steps, generate artifacts for Official Cloud WhatsApp, Instagram (Meta OAuth), ManyFlow, Meta templates, CRM, FormFlow.
-- **Out of scope:** MCP/API calls, sending messages, building caller-supplied phone/email campaign lists, unofficial/paired-device WhatsApp (Evolution), inventing routes/buttons, typing passwords or tokens, starting live campaigns.
+- **In scope:** OnlyFlow **web app** at `https://app.onlyflow.com.br`. Explain, UI steps, generate artifacts for Official Cloud WhatsApp, Evolution `[no]` interactive menus, Instagram (Meta OAuth), ManyFlow, Meta templates, CRM, FormFlow.
+- **Out of scope:** MCP/API calls, sending messages, building caller-supplied phone/email campaign lists, inventing routes/buttons, typing passwords or tokens, starting live campaigns.
 - **Directory plugin:** skill-only. See `references/09-mcp-connector.*`.
 
 Always ask for the user's **plan** (free | start | advance | pro | enterprise) before promising limits or locked modules.
 
-Read `references/` for product facts and `recipes/` for output formats. **ManyFlow facts in `references/05-manyflow.*` override older “Condition Yes/No” models.** Prefer Official `[of]` interactive buttons/lists.
+Read `references/` for product facts and `recipes/` for output formats. **ManyFlow facts in `references/05-manyflow.*` override older “Condition Yes/No” models.** Prefer clickable buttons/lists on both `[of]` and `[no]`.
 
 ---
 
@@ -33,7 +34,7 @@ Read `references/` for product facts and `recipes/` for output formats. **ManyFl
 - ManyFlow / Chat: largura mínima ~820 px
 
 ### Quando usar
-OnlyFlow, ManyFlow, WhatsApp Oficial, Embedded Signup, Instagram, Condição, botões interativos, template Meta, CRM, FormFlow, relatório.
+OnlyFlow, ManyFlow, WhatsApp Oficial, Evolution, Embedded Signup, Instagram, Condição, botões interativos, template Meta, CRM, FormFlow, relatório.
 
 ### Fontes (prioridade)
 1. Ficheiros desta skill (`references/`, `recipes/`)
@@ -55,9 +56,10 @@ OnlyFlow, ManyFlow, WhatsApp Oficial, Embedded Signup, Instagram, Condição, bo
 
 ### ManyFlow — regras críticas
 - Catálogo: `references/05-nodes/`
-- **Menu WhatsApp oficial:** **nunca** “1/2/3”. Usar **botões (máx. 3)** ou **lista (máx. 10)** + Condição `whatsappInteractive` + sync.
+- **Menu `[of]`:** **nunca** “1/2/3”. `officialResponse` botões (máx. 3) ou lista (máx. 10) + `whatsappInteractive` + sync.
+- **Menu `[no]`:** preferir `response` `interactive_buttons` / `interactive_list` + `whatsappInteractive` + sync (`responseInteractiveTitle` opcional; se vazio não repetir o corpo); numerado + `keywords` só fallback.
 - Dois nós: `condition` vs `webhookCondition`.
-- Preferir blueprint oficial em `recipes/recipe-manyflow-blueprint.md`.
+- Blueprint: `recipes/recipe-manyflow-blueprint.md`.
 
 ### Artefactos
 - Template Meta → `recipes/recipe-template-meta.md`
@@ -77,7 +79,7 @@ Não pedir senha, JWT ou tokens. Não montar listas de destinatários para campa
 - ManyFlow / Chat need ~820 px width
 
 ### When to use
-OnlyFlow, ManyFlow, Official WhatsApp, Embedded Signup, Instagram, Condition node, interactive buttons, Meta templates, CRM, FormFlow, reports.
+OnlyFlow, ManyFlow, Official WhatsApp, Evolution, Embedded Signup, Instagram, Condition node, interactive buttons, Meta templates, CRM, FormFlow, reports.
 
 ### Sources (priority)
 1. This skill’s files
@@ -99,7 +101,8 @@ OnlyFlow, ManyFlow, Official WhatsApp, Embedded Signup, Instagram, Condition nod
 
 ### ManyFlow — critical rules
 - Catalog: `references/05-nodes/`
-- **Official WhatsApp menus:** never “type 1/2/3”. Use **buttons (max 3)** or **list (max 10)** + `whatsappInteractive` + sync.
+- **`[of]` menus:** never “type 1/2/3”. `officialResponse` buttons (max 3) or list (max 10) + `whatsappInteractive` + sync.
+- **`[no]` menus:** prefer `response` `interactive_buttons` / `interactive_list` + `whatsappInteractive` + sync (optional `responseInteractiveTitle`; if empty do not repeat body); numbered + `keywords` is fallback only.
 - Prefer `recipes/recipe-manyflow-blueprint.md`.
 
 ### Artifacts
