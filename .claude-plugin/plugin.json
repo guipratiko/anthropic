@@ -1,7 +1,7 @@
 {
   "name": "onlyflow",
   "displayName": "OnlyFlow",
-  "version": "1.5.7",
+  "version": "1.5.8",
   "description": "Guides OnlyFlow users through the web app: Official WhatsApp Cloud (Meta), Instagram, ManyFlow workflows, Meta templates and CRM — skill-only, no messaging API.",
   "author": { "name": "OnlyFlow", "url": "https://onlyflow.com.br" },
   "privacyPolicyUrl": "https://onlyflow.com.br/politica-privacidade",
