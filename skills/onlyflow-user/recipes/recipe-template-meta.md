@@ -6,7 +6,6 @@ This recipe drafts template **copy** for the user to paste in the UI. It does **
 
 ## Output format
 
-```markdown
 ### Template Meta — {nome_sugerido}
 
 **Apply in OnlyFlow:** Menu Disparos Oficial → `/disparo-api` → Create template → wait for Meta APPROVED.
@@ -35,7 +34,6 @@ This recipe drafts template **copy** for the user to paste in the UI. It does **
 2. `/disparo-api` → create template
 3. Paste fields above → submit for approval
 4. When APPROVED → the user creates any campaign themselves in the UI
-```
 
 ## If Official is unavailable
 If the plan has no Official WhatsApp (e.g. Start), say so and do **not** offer unofficial/paired-device alternatives in this directory plugin.

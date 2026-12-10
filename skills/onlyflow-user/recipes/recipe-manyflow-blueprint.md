@@ -25,7 +25,8 @@ Full node docs: `references/05-nodes/*.md`.
 
 ## A) Official `[of]` — interactive menu
 
-```markdown
+Use this outline:
+
 ### ManyFlow — {name} (oficial — botões ou lista)
 
 **Prerequisites:** Advance+; official instance [of]; visible name confirmed.
@@ -43,11 +44,11 @@ Full node docs: `references/05-nodes/*.md`.
 3. [condition] matchMode = whatsappInteractive → sync interactive buttons
 4. Actions per branch
 5. [end]
-```
 
 ## B) Evolution `[no]` — preferred clickable menu
 
-```markdown
+Use this outline:
+
 ### ManyFlow — {name} (Evolution — botões ou lista)
 
 **Prerequisites:** Evolution instance [no]; visible name confirmed.
@@ -65,7 +66,6 @@ Full node docs: `references/05-nodes/*.md`.
 3. [condition] matchMode = whatsappInteractive → sync interactive buttons
 4. Actions per branch
 5. [end]
-```
 
 ## C) Webhook / FormFlow
 

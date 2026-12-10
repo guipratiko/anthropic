@@ -4,7 +4,6 @@ When the user asks for a **report**, dashboard, or KPIs, do not invent charts th
 
 ## Output format
 
-```markdown
 ### Relatório — {título}
 
 **Business question:** ...
@@ -21,7 +20,6 @@ When the user asks for a **report**, dashboard, or KPIs, do not invent charts th
 
 **Interpretation tips:** ...
 **Next actions if KPI is bad:** ...
-```
 
 ## Mapping hints
 - Official delivery / templates UI → `/disparo-api`
