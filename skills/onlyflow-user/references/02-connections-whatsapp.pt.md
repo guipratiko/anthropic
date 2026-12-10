@@ -1,7 +1,7 @@
 # WhatsApp Oficial (Cloud / Meta) — UI
 
 Rota: **Instâncias** → `/gerenciador-conexoes`  
-App: `https://app.onlyflow.com.br/gerenciador-conexoes`
+App: aplicação web OnlyFlow, Conexões (`/gerenciador-conexoes`)
 
 Este plugin do diretório cobre **apenas** WhatsApp **oficial Cloud** (`[of]`), via API Business da Meta.
 

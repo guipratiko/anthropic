@@ -1,7 +1,7 @@
 # Templates Meta (WhatsApp Cloud)
 
 Rota: **Disparos Oficial** → `/disparo-api`  
-App: `https://app.onlyflow.com.br/disparo-api`
+App: aplicação web OnlyFlow, Disparo oficial (`/disparo-api`)
 
 ## Criar template na UI
 1. Menu Disparos Oficial → `/disparo-api`

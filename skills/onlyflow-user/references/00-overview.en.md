@@ -5,8 +5,8 @@ OnlyFlow is a business automation platform: Official WhatsApp Cloud (Meta API), 
 **Scope of this directory plugin:** guide the UI for Official WhatsApp, ManyFlow menus (official and Evolution clickable), Instagram (Meta OAuth), Meta templates and CRM. It does not send messages or build campaigns from caller-supplied recipient lists.
 
 ## Where to open
-- App: `https://app.onlyflow.com.br`
-- Marketing / account site: `onlyflow.com.br` — **not** the app
+- App: the OnlyFlow web application
+- Marketing / account site: the public OnlyFlow website — **not** the app
 - ManyFlow and Chat need ~820 px width
 
 ## Useful modules (side menu)

@@ -5,7 +5,7 @@ Route: **FormFlow** → `/formflow` (web only)
 ## Create a form
 1. `/formflow/formularios` → New form
 2. Tabs: Fields → Appearance → Mode → Publishing
-3. **Publish** → link `https://forms.onlyflow.com.br/f/{slug}`
+3. **Publish** → public form path `/f/{slug}` on the OnlyFlow forms host
 
 ## Responses and metrics
 - Dashboard `/formflow`

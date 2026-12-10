@@ -1,6 +1,6 @@
 # ManyFlow — workflows (UI)
 
-Route: `https://app.onlyflow.com.br/manyflow`  
+Route: OnlyFlow web app, ManyFlow (`/manyflow`)  
 Limits (workflows **with edges**): Start=0, Advance=2, Pro=4, Enterprise=unlimited.  
 Editor: ~820 px.
 
@@ -21,7 +21,7 @@ Editor: ~820 px.
 
 ## Critical rules (menus)
 - **`[of]`** → `officialResponse` buttons (max 3) or list (max 10) + Condition `whatsappInteractive` + sync. **Never** “type 1 / 2 / 3”.
-- **`[no]`** Evolution → prefer `response` `interactive_buttons` / `interactive_list` + `whatsappInteractive` + sync. Optional `responseInteractiveTitle` (if empty, do not repeat body). Numbered + `keywords` is fallback only.
+- **`[no]`** Evolution → prefer `response` `interactive_buttons` / `interactive_list` + `whatsappInteractive` + sync. Always set `responseInteractiveTitle` (Evolution GO rejects buttons/list without a title: HTTP 400 `title is required`; short title, never copy the body). Numbered + `keywords` is fallback only.
 - Heuristic: 1–3 → buttons; 4–10 → list; >10 → ask.
 - Typebot/Webhook/FormFlow payload → `webhookCondition`.
 - Blueprint: `recipes/recipe-manyflow-blueprint.md`.

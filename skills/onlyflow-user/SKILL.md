@@ -16,7 +16,7 @@ Use this skill when the user asks how to use OnlyFlow, configure WhatsApp/CRM, o
 
 ## Scope
 
-- **In scope:** OnlyFlow **web app** at `https://app.onlyflow.com.br`. Explain, UI steps, generate artifacts for Official Cloud WhatsApp, Evolution `[no]` interactive menus, Instagram (Meta OAuth), ManyFlow, Meta templates, CRM, FormFlow.
+- **In scope:** the OnlyFlow **web app**. Explain, UI steps, generate artifacts for Official Cloud WhatsApp, Evolution `[no]` interactive menus, Instagram (Meta OAuth), ManyFlow, Meta templates, CRM, FormFlow.
 - **Out of scope:** MCP/API calls, sending messages, building caller-supplied phone/email campaign lists, inventing routes/buttons, typing passwords or tokens, starting live campaigns.
 - **Directory plugin:** skill-only. See `references/09-mcp-connector.*`.
 
@@ -29,7 +29,7 @@ Read `references/` for product facts and `recipes/` for output formats. **ManyFl
 ## Português
 
 ### Ambiente
-- App: `https://app.onlyflow.com.br`
+- App: aplicação web OnlyFlow (já com sessão iniciada)
 - Conta/billing: `/conta` no site — **não** é o editor ManyFlow
 - ManyFlow / Chat: largura mínima ~820 px
 
@@ -57,7 +57,7 @@ OnlyFlow, ManyFlow, WhatsApp Oficial, Evolution, Embedded Signup, Instagram, Con
 ### ManyFlow — regras críticas
 - Catálogo: `references/05-nodes/`
 - **Menu `[of]`:** **nunca** “1/2/3”. `officialResponse` botões (máx. 3) ou lista (máx. 10) + `whatsappInteractive` + sync.
-- **Menu `[no]`:** preferir `response` `interactive_buttons` / `interactive_list` + `whatsappInteractive` + sync (`responseInteractiveTitle` opcional; se vazio não repetir o corpo); numerado + `keywords` só fallback.
+- **Menu `[no]`:** preferir `response` `interactive_buttons` / `interactive_list` + `whatsappInteractive` + sync (`responseInteractiveTitle` **obrigatório na prática**: a Evolution GO rejeita botões/lista sem título com HTTP 400 `title is required`; preencher com título curto, sem copiar o corpo); numerado + `keywords` só fallback.
 - Dois nós: `condition` vs `webhookCondition`.
 - Blueprint: `recipes/recipe-manyflow-blueprint.md`.
 
@@ -74,7 +74,7 @@ Não pedir senha, JWT ou tokens. Não montar listas de destinatários para campa
 ## English
 
 ### Environment
-- App: `https://app.onlyflow.com.br`
+- App: the OnlyFlow web application (already signed in)
 - Account `/conta` is not the ManyFlow editor
 - ManyFlow / Chat need ~820 px width
 
@@ -102,7 +102,7 @@ OnlyFlow, ManyFlow, Official WhatsApp, Evolution, Embedded Signup, Instagram, Co
 ### ManyFlow — critical rules
 - Catalog: `references/05-nodes/`
 - **`[of]` menus:** never “type 1/2/3”. `officialResponse` buttons (max 3) or list (max 10) + `whatsappInteractive` + sync.
-- **`[no]` menus:** prefer `response` `interactive_buttons` / `interactive_list` + `whatsappInteractive` + sync (optional `responseInteractiveTitle`; if empty do not repeat body); numbered + `keywords` is fallback only.
+- **`[no]` menus:** prefer `response` `interactive_buttons` / `interactive_list` + `whatsappInteractive` + sync (`responseInteractiveTitle` **effectively required**: Evolution GO rejects buttons/list without a title with HTTP 400 `title is required`; always set a short title, never copy the body); numbered + `keywords` is fallback only.
 - Prefer `recipes/recipe-manyflow-blueprint.md`.
 
 ### Artifacts

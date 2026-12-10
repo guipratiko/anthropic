@@ -6,7 +6,7 @@ When the user asks to **create** a flow, output a blueprint. Ask: channel (`[of]
 - **`[of]`**: never “type 1/2/3”. Always interactive buttons (max 3) or list (max 10). Heuristic: ≤3 → buttons; 4–10 → list; >10 → ask how to split.
 - **`[no]`**: prefer clickable `interactive_buttons` / `interactive_list` + `whatsappInteractive`. Numbered + `keywords` is fallback only.
 
-**Apply in app:** `https://app.onlyflow.com.br/manyflow`  
+**Apply in app:** OnlyFlow web app, ManyFlow editor (`/manyflow`)  
 If operating the UI: prefer inactive until user approves, save often, never type passwords.
 
 ## Condition modes
@@ -57,7 +57,7 @@ Full node docs: `references/05-nodes/*.md`.
 #### Menu choice
 - {n} options, n≤3 → response interactive_buttons (max 3)
 - {n} options, 4≤n≤10 → response interactive_list (max 10)
-- Optional responseInteractiveTitle; leave empty to avoid duplicating content
+- Always set responseInteractiveTitle (short, not a copy of the body): Evolution GO rejects buttons/list without a title (HTTP 400 `title is required`)
 
 #### Nodes
 1. [whatsappTrigger] instance = {UI name} [no]

@@ -1,7 +1,7 @@
 # Meta templates (WhatsApp Cloud)
 
 Route: **Official Broadcasts** → `/disparo-api`  
-App: `https://app.onlyflow.com.br/disparo-api`
+App: OnlyFlow web app, Official dispatch (`/disparo-api`)
 
 ## Create a template in the UI
 1. Official Broadcasts menu → `/disparo-api`

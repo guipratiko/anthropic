@@ -1,7 +1,7 @@
 # Instagram — UI (Meta OAuth)
 
 Route: `/gerenciador-conexoes?tab=instagram`  
-App: `https://app.onlyflow.com.br/gerenciador-conexoes?tab=instagram`
+App: OnlyFlow web app, Connections, Instagram tab (`/gerenciador-conexoes?tab=instagram`)
 
 ## Steps
 

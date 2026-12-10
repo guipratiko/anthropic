@@ -1,7 +1,7 @@
 # Official WhatsApp (Cloud / Meta) — UI
 
 Route: **Connections** → `/gerenciador-conexoes`  
-App: `https://app.onlyflow.com.br/gerenciador-conexoes`
+App: OnlyFlow web app, Connections (`/gerenciador-conexoes`)
 
 This directory plugin covers **only Official Cloud WhatsApp** (`[of]`) via Meta’s Business API.
 

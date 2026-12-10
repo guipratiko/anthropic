@@ -5,7 +5,7 @@ Rota: **FormFlow** → `/formflow` (só web)
 ## Criar formulário
 1. `/formflow/formularios` → Novo formulário
 2. Abas: Campos → Aparência → Modo → Publicação
-3. **Publicar** → link `https://forms.onlyflow.com.br/f/{slug}`
+3. **Publicar** → caminho público `/f/{slug}` no host de formulários OnlyFlow
 
 ## Respostas e métricas
 - Dashboard `/formflow`
