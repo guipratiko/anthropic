@@ -2,7 +2,7 @@
 
 OnlyFlow é uma plataforma de automação para empresas: WhatsApp Cloud (API oficial Meta), Instagram, CRM, ManyFlow, FormFlow e mais.
 
-**Âmbito deste plugin do diretório:** orientar a UI para WhatsApp Oficial, menus ManyFlow (oficial e Evolution clicáveis), Instagram (OAuth Meta), templates Meta e CRM. Não envia mensagens nem monta campanhas com listas de destinatários.
+**Âmbito deste plugin do diretório:** orientar a UI para WhatsApp Oficial, menus ManyFlow (oficial e Evolution clicáveis), Instagram (OAuth Meta), templates Meta e CRM. O plugin declara o servidor `onlyflow`, e o login da conta acontece quando esse servidor pede conexão. Envio de mensagem ou início de campanha exige confirmação explícita do usuário. Campanhas com listas de destinatários ficam na UI do app.
 
 ## Onde abrir
 - App: a aplicação web OnlyFlow

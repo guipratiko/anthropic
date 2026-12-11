@@ -6,8 +6,8 @@ description: >
   and Instagram (Meta OAuth), create artifacts (Meta templates, ManyFlow blueprints,
   reports), and when logged in assemble ManyFlow UI (never type passwords). Triggers:
   OnlyFlow, ManyFlow, WhatsApp oficial, Evolution, Embedded Signup, Instagram, Condição,
-  botões interativos, template Meta, CRM, FormFlow. Directory plugin is skill-only
-  (no MCP, no bulk send).
+  botões interativos, template Meta, CRM, FormFlow. This plugin declares the
+  OnlyFlow server named onlyflow. Sign-in happens when that server is connected.
 ---
 
 # OnlyFlow User Skill (Web)
@@ -17,8 +17,9 @@ Use this skill when the user asks how to use OnlyFlow, configure WhatsApp/CRM, o
 ## Scope
 
 - **In scope:** the OnlyFlow **web app**. Explain, UI steps, generate artifacts for Official Cloud WhatsApp, Evolution `[no]` interactive menus, Instagram (Meta OAuth), ManyFlow, Meta templates, CRM, FormFlow.
-- **Out of scope:** MCP/API calls, sending messages, building caller-supplied phone/email campaign lists, inventing routes/buttons, typing passwords or tokens, starting live campaigns.
-- **Directory plugin:** skill-only. See `references/09-mcp-connector.*`.
+- **Account access:** the declared server `onlyflow` asks the user to sign in to OnlyFlow. Use its tools only after that sign-in.
+- **Out of scope:** building caller-supplied phone/email campaign lists, inventing routes/buttons, typing passwords or tokens, starting live campaigns without explicit confirmation.
+- **Directory plugin:** skill plus the declared server `onlyflow`. See `references/09-mcp-connector.*`.
 
 Always ask for the user's **plan** (free | start | advance | pro | enterprise) before promising limits or locked modules.
 
@@ -67,7 +68,7 @@ OnlyFlow, ManyFlow, WhatsApp Oficial, Evolution, Embedded Signup, Instagram, Con
 - Relatório → `recipes/recipe-report.md`
 
 ### Segurança
-Não pedir senha, JWT ou tokens. Não montar listas de destinatários para campanhas. Não ativar fluxo em produção sem confirmação explícita.
+Não pedir senha, JWT ou tokens. A entrada na conta acontece no login da OnlyFlow, quando o servidor declarado `onlyflow` pede conexão. Não montar listas de destinatários para campanhas. Não ativar fluxo em produção sem confirmação explícita.
 
 ---
 
@@ -111,4 +112,4 @@ OnlyFlow, ManyFlow, Official WhatsApp, Evolution, Embedded Signup, Instagram, Co
 - Report → `recipes/recipe-report.md`
 
 ### Safety
-Do not ask for passwords or tokens. Do not build recipient lists for campaigns. Do not activate production flows without explicit confirmation.
+Do not ask for passwords or tokens. Account sign-in happens on the OnlyFlow login page when the declared server `onlyflow` asks to connect. Do not build recipient lists for campaigns. Do not activate production flows without explicit confirmation.

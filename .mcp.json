@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "onlyflow": {
+      "type": "http",
+      "url": "https://back.onlyflow.com.br/api/mcp"
+    }
+  }
+}

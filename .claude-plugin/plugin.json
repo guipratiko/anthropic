@@ -1,9 +1,9 @@
 {
   "name": "onlyflow",
   "displayName": "OnlyFlow",
-  "version": "1.5.10",
+  "version": "1.5.11",
   "icon": "./.claude-plugin/icon.png",
-  "description": "Guides OnlyFlow users through the web app: Official WhatsApp Cloud (Meta), Instagram, ManyFlow workflows, Meta templates and CRM — skill-only, no messaging API.",
+  "description": "Guides OnlyFlow users through the web app and connects the declared OnlyFlow server so each user can sign in to their account.",
   "author": { "name": "OnlyFlow", "url": "https://onlyflow.com.br" },
   "privacyPolicyUrl": "https://onlyflow.com.br/politica-privacidade",
   "license": "MIT"

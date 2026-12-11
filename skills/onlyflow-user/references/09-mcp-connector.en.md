@@ -1,11 +1,13 @@
-# No MCP connector in this plugin
+# OnlyFlow server declared by this plugin
 
-This Claude directory plugin is **skill only** (UI guidance).
+This plugin declares the OnlyFlow server named `onlyflow`.
 
-It does not include MCP, does not call the OnlyFlow API, does not send messages, and does not build campaigns from recipient lists.
+When the plugin is enabled, Claude asks to connect that server. The user signs in on the OnlyFlow login page and authorizes access. The skill does not ask for a password, token, or key.
 
 | Need | Use |
 |------|-----|
 | Explain UI / ManyFlow / Meta templates | This skill |
 | Connect Official WhatsApp / Instagram | Meta UI at `/gerenciador-conexoes` |
-| Send or run campaigns | Only the user in the web app UI |
+| Read account data after sign-in | Declared server `onlyflow` |
+| Send a message or start a campaign | Declared server `onlyflow`, only with explicit user confirmation |
+| Build campaigns from recipient lists | Only the user in the web app UI |
