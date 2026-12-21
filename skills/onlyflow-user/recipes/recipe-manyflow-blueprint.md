@@ -44,6 +44,7 @@ Use this outline:
 3. [condition] matchMode = whatsappInteractive → sync interactive buttons
 4. Actions per branch
 5. [end]
+6. Do not add a branch for Back (isBackButton). If the contact must move when they do not reply, enable Wait for a reply and connect No reply to Move contact or Distribute lead.
 
 ## B) Evolution `[no]` — preferred clickable menu
 
@@ -66,6 +67,7 @@ Use this outline:
 3. [condition] matchMode = whatsappInteractive → sync interactive buttons
 4. Actions per branch
 5. [end]
+6. Do not add a branch for Back (isBackButton). If the contact must move when they do not reply, enable Wait for a reply and connect No reply to Move contact or Distribute lead.
 
 ## C) Webhook / FormFlow
 

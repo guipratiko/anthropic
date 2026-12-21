@@ -9,5 +9,7 @@ Quando o plugin é ativado, o Claude pede para conectar esse servidor. O usuári
 | Explicar UI / ManyFlow / templates Meta | Esta skill |
 | Ligar WhatsApp Oficial / Instagram | UI Meta em `/gerenciador-conexoes` |
 | Ler dados da conta depois do login | Servidor declarado `onlyflow` |
+| Ler e responder conversas do Chat | Servidor `onlyflow`: `list_contacts` (`awaitingReplyOnly`) → `get_conversation_messages` → `reply_to_conversation` / `send_media_to_conversation`. **Nunca pelo navegador** |
+| Mudar card de coluna no Chat | Servidor `onlyflow`: `list_columns` → `move_contact_column` (id ou nome da coluna). **Nunca pelo navegador** |
 | Enviar mensagem ou iniciar campanha | Servidor declarado `onlyflow`, só com confirmação explícita do usuário |
 | Montar campanhas com listas de destinatários | Só o utilizador na UI do app |

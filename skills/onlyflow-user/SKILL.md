@@ -6,7 +6,9 @@ description: >
   and Instagram (Meta OAuth), create artifacts (Meta templates, ManyFlow blueprints,
   reports), and when logged in assemble ManyFlow UI (never type passwords). Triggers:
   OnlyFlow, ManyFlow, WhatsApp oficial, Evolution, Embedded Signup, Instagram, Condição,
-  botões interativos, template Meta, CRM, FormFlow. This plugin declares the
+  botões interativos, template Meta, CRM, FormFlow, responder conversas, atender
+  clientes, answer chats. Answer chats through the onlyflow server, never the
+  browser. This plugin declares the
   OnlyFlow server named onlyflow. Sign-in happens when that server is connected.
 ---
 
@@ -46,8 +48,20 @@ OnlyFlow, ManyFlow, WhatsApp Oficial, Evolution, Embedded Signup, Instagram, Con
 1. **Explicar**
 2. **Configurar** — **Menu → Rota → Aba/Botão → Ação**
 3. **Criar artefacto** (recipes) para o user aplicar
-4. **Executar na UI** (só se o user estiver logado e pedir): montar no ManyFlow; **não pedir senhas**; preferir salvar **inativo**
+4. **Executar na UI** (só se o user estiver logado e pedir): montar no ManyFlow; **não pedir senhas**; preferir salvar **inativo**. **Nunca** usar o navegador para ler ou responder conversas.
 5. **Conectar canal** (só UI Meta): Oficial Embedded Signup; Instagram OAuth
+6. **Atender conversas** (servidor `onlyflow`): ver secção abaixo
+
+### Atender conversas do Chat
+Use sempre o servidor `onlyflow`, nunca o navegador (é mais rápido e muito mais barato).
+1. `list_contacts` com `awaitingReplyOnly=true` (ou `search_contacts` por nome/telefone)
+2. `get_conversation_messages` para ler; `download_message_media` para ficheiros
+3. Redija as respostas e mostre ao utilizador. Ele pode aprovar **uma a uma** ou **a rodada inteira** de uma vez
+4. Com a aprovação: `reply_to_conversation` (texto) ou `send_media_to_conversation` (ficheiro por URL HTTPS) com `confirm=true`. Ambas marcam como lida
+5. `canSendFreeText=false` = Cloud `[of]` fora da janela de 24h: não mandar texto livre; oferecer `start_conversation` com template APPROVED
+6. Mudar card de coluna: `list_columns` e depois `move_contact_column` (`contactId` + coluna por id ou nome). Não envia mensagem e não muda o departamento. Inclua os movimentos na mesma aprovação da rodada
+
+Nunca enviar sem aprovação. Se o user disser "responda todas", mostre os rascunhos numa lista e peça um único "ok" antes de enviar.
 
 ### Conectar canais
 | Canal | UI |
@@ -91,8 +105,20 @@ OnlyFlow, ManyFlow, Official WhatsApp, Evolution, Embedded Signup, Instagram, Co
 1. **Explain**
 2. **Configure** — **Menu → Route → Tab/Button → Action**
 3. **Create artifact** (recipes)
-4. **Operate the UI** only if logged in and asked; never type passwords; prefer inactive workflows
+4. **Operate the UI** only if logged in and asked; never type passwords; prefer inactive workflows. **Never** use the browser to read or answer chats.
 5. **Connect a channel** (Meta UI only): Official Embedded Signup; Instagram OAuth
+6. **Answer chats** (server `onlyflow`): see below
+
+### Answering Chat conversations
+Always use the `onlyflow` server, never the browser (faster and much cheaper).
+1. `list_contacts` with `awaitingReplyOnly=true` (or `search_contacts` by name/phone)
+2. `get_conversation_messages` to read; `download_message_media` for files
+3. Draft the replies and show them to the user. They can approve **one by one** or **the whole batch** at once
+4. Once approved: `reply_to_conversation` (text) or `send_media_to_conversation` (file from an HTTPS URL) with `confirm=true`. Both mark the chat as read
+5. `canSendFreeText=false` means Cloud `[of]` outside the 24h window: do not send free text; offer `start_conversation` with an APPROVED template
+6. Move a card to another column: `list_columns`, then `move_contact_column` (`contactId` + column id or name). It sends nothing and keeps the department. Include the moves in the same batch approval
+
+Never send without approval. If the user says "answer all of them", list the drafts and ask for one "ok" before sending.
 
 ### Connect channels
 | Channel | UI |

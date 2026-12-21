@@ -25,3 +25,4 @@ Editor: ~820 px.
 - Heuristic: 1–3 → buttons; 4–10 → list; >10 → ask.
 - Typebot/Webhook/FormFlow payload → `webhookCondition`.
 - Blueprint: `recipes/recipe-manyflow-blueprint.md`.
+- **Back** does not become a Condition output. **Wait for a reply** uses the **No reply** output, connected to Move contact or Distribute lead.

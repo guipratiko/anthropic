@@ -25,3 +25,4 @@ Editor: ~820 px.
 - Heurística: 1–3 → botões; 4–10 → lista; >10 → perguntar.
 - Payload Typebot/Webhook/FormFlow → `webhookCondition`.
 - Blueprint: `recipes/recipe-manyflow-blueprint.md`.
+- **Voltar** não vira saída da Condição. **Aguardar resposta por** usa a saída **Sem resposta**, ligada a Mover contato ou Distribuir lead.

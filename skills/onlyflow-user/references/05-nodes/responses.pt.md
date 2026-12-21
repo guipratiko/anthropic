@@ -15,6 +15,7 @@ Heurística: 1–3 → botões; 4–10 → lista; >10 → perguntar.
 - `content` = corpo; `responseInteractiveTitle` = título em negrito, obrigatório na Evolution GO para botões/lista (não duplicar o corpo)
 - Botões: `responseButtons` (máx. 3); lista: `responseListButtonText` + `responseListSections` (máx. 10)
 - Depois: Condição `whatsappInteractive` + sincronizar
+- Botão ou item de lista marcado como **Voltar** (`isBackButton`) não ganha saída na condição
 
 ## officialResponse — WhatsApp Oficial `[of]`
 - Instância Cloud `[of]`
@@ -23,10 +24,12 @@ Heurística: 1–3 → botões; 4–10 → lista; >10 → perguntar.
 - Lista: `interactive_list` → `officialListSections` (máx. 10)
 - CTA URL: `interactive_cta_*`
 - Depois: Condição `whatsappInteractive` + sincronizar
+- Botão ou item de lista marcado como **Voltar** (`isBackButton`) não ganha saída na condição
 
 ## instagramResponse — Instagram DM
 - `text` | `image` | `video` | `quick_replies` | `postback`
 - Postback → Condição `instagramPostback` + sync
+- **Voltar** (`isBackButton`) não ganha saída na condição
 
 ## messengerResponse — Messenger
 - Após `messengerDmTrigger`
