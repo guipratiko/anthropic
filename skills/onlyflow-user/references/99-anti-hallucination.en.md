@@ -5,6 +5,6 @@
    - Official templates / UI = `/disparo-api`
    - ManyFlow = `/manyflow`
    - Account/billing = site `/conta` (not the app)
-3. This plugin does **not** send messages or build phone lists for campaigns.
+3. Sending a chat message, audio, buttons or list goes through the `onlyflow` server, only with user confirmation. Campaigns from recipient lists stay in the web app.
 4. Unofficial WhatsApp / paired device: out of scope — no step-by-step guide here.
 5. If unknown: say you could not find it.

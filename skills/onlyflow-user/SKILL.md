@@ -57,8 +57,8 @@ Use sempre o servidor `onlyflow`, nunca o navegador (é mais rápido e muito mai
 1. `list_contacts` com `awaitingReplyOnly=true` (ou `search_contacts` por nome/telefone)
 2. `get_conversation_messages` para ler; `download_message_media` para ficheiros
 3. Redija as respostas e mostre ao utilizador. Ele pode aprovar **uma a uma** ou **a rodada inteira** de uma vez
-4. Com a aprovação: `reply_to_conversation` (texto) ou `send_media_to_conversation` (ficheiro por URL HTTPS) com `confirm=true`. Ambas marcam como lida
-5. `canSendFreeText=false` = Cloud `[of]` fora da janela de 24h: não mandar texto livre; oferecer `start_conversation` com template APPROVED
+4. Com a aprovação: `reply_to_conversation` (texto), `send_audio_to_conversation` (áudio por URL HTTPS), `send_media_to_conversation` (ficheiro) ou `send_interactive_to_conversation` (botões ou lista no WhatsApp `[of]` e `[no]`) com `confirm=true`. Todas marcam como lida
+5. `canSendFreeText=false` = Cloud `[of]` fora da janela de 24h: não mandar texto livre, áudio nem botões; oferecer `start_conversation` com template APPROVED
 6. Mudar card de coluna: `list_columns` e depois `move_contact_column` (`contactId` + coluna por id ou nome). Não envia mensagem e não muda o departamento. Inclua os movimentos na mesma aprovação da rodada
 
 Nunca enviar sem aprovação. Se o user disser "responda todas", mostre os rascunhos numa lista e peça um único "ok" antes de enviar.
@@ -114,8 +114,8 @@ Always use the `onlyflow` server, never the browser (faster and much cheaper).
 1. `list_contacts` with `awaitingReplyOnly=true` (or `search_contacts` by name/phone)
 2. `get_conversation_messages` to read; `download_message_media` for files
 3. Draft the replies and show them to the user. They can approve **one by one** or **the whole batch** at once
-4. Once approved: `reply_to_conversation` (text) or `send_media_to_conversation` (file from an HTTPS URL) with `confirm=true`. Both mark the chat as read
-5. `canSendFreeText=false` means Cloud `[of]` outside the 24h window: do not send free text; offer `start_conversation` with an APPROVED template
+4. Once approved: `reply_to_conversation` (text), `send_audio_to_conversation` (audio from an HTTPS URL), `send_media_to_conversation` (file) or `send_interactive_to_conversation` (buttons or list on WhatsApp `[of]` and `[no]`) with `confirm=true`. All of them mark the chat as read
+5. `canSendFreeText=false` means Cloud `[of]` outside the 24h window: do not send free text, audio or buttons; offer `start_conversation` with an APPROVED template
 6. Move a card to another column: `list_columns`, then `move_contact_column` (`contactId` + column id or name). It sends nothing and keeps the department. Include the moves in the same batch approval
 
 Never send without approval. If the user says "answer all of them", list the drafts and ask for one "ok" before sending.
